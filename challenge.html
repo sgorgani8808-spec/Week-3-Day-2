@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Day 1 Group Challenge</title>
+</head>
+<body>
+  <h1 id="meal-heading"></h1>
+  <div id="recipe"></div>
+
+  <script>
+    let hour = new Date().getHours();
+
+    function showRecipe(mealName, step1, step2, step3, step4, step5) {
+      document.getElementById("meal-heading").innerText = mealName;
+      document.getElementById("recipe").innerHTML = `
+        <ol>
+          <li>${step1}</li>
+          <li>${step2}</li>
+          <li>${step3}</li>
+          <li>${step4}</li>
+          <li>${step5}</li>
+        </ol>
+      `;
+    }
+
+    if (hour === 12) {
+      showRecipe("Lunch Recipe",
+        "Chop vegetables",
+        "Cook rice",
+        "Grill chicken",
+        "Mix all together",
+        "Serve with sauce"
+      );
+    } else if (hour >= 18) {
+      showRecipe("Dinner Recipe",
+        "Boil pasta",
+        "Cook ground beef",
+        "Add tomato sauce",
+        "Mix pasta and sauce",
+        "Top with cheese"
+      );
+    } else {
+      document.getElementById("meal-heading").innerText = "Not meal time right now!";
+    }
+  </script>
+</body>
+</html>
